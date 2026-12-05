@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Musique - 7 pistes</title>
+   <link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+   <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png" onerror="this.remove()">
+   <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon" onerror="this.remove()">
+   <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+   <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" onerror="this.remove()"></script>
+   <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer onerror="this.remove()"></script>
+   <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+   <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+   <div class="menus-haut">
+      <nav class="social-menu">
+         <ul>
+            <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+            <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+            <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+            <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+         </ul>
+      </nav>
+      <header></header>
+   </div>
+
+   <div class="boutons-haut">
+      <a href="../index.html" class="bouton">Retour a l'accueil</a>
+      <button id="btn-theme" class="bouton" onclick="basculerTheme()">Mode sombre</button>
+   </div>
+
+   <h1 class="titre">Musique</h1>
+   <p class="contexte">7 pistes audio MP3 disponibles. Cliquez pour ecouter. Le bouton musique rouge en bas a droite ouvre un lecteur popup qui continue meme en changeant de page.</p>
+
+   <div class="engrenage" style="top:6%;left:2%"><svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="none" stroke="#B87333" stroke-width="6"/><g fill="#B87333"><rect x="46" y="4" width="8" height="14"/><rect x="46" y="82" width="8" height="14"/><rect x="4" y="46" width="14" height="8"/><rect x="82" y="46" width="14" height="8"/></g><circle cx="50" cy="50" r="10" fill="#5C3A21"/></svg></div>
+   <div class="engrenage inverse" style="bottom:6%;right:3%"><svg width="140" height="140" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#CD7F32" stroke-width="5"/></svg></div>
+   <div class="vapeur" style="left:30%"></div>
+   <div class="vapeur" style="left:70%;animation-delay:4s"></div>
+
+   <div class="liste-musique">
+      <audio id="lecteur" controls style="width:100%"></audio>
+      <div id="info-piste" style="text-align:center;margin:10px 0;font-size:18px">Cliquez sur une piste pour la lire</div>
+      <div id="pistes"></div>
+   </div>
+
+   <button class="bouton-musique" onclick="ouvrirLecteur('../')">♫ Lecteur popup</button>
+
+   <footer>7 pistes MP3 locales</footer>
+
+   <script src="../js/site.js"></script>
+   <script>
+      const pistes = ['00.mp3','01.mp3','02.mp3','03.mp3','04.mp3','05.mp3','06.mp3'];
+      const lecteur = document.getElementById('lecteur');
+      const info = document.getElementById('info-piste');
+      const cont = document.getElementById('pistes');
+      pistes.forEach((p, i) => {
+         const d = document.createElement('div');
+         d.className = 'piste';
+         d.textContent = '♫ Piste ' + p.replace('.mp3','');
+         d.onclick = function() {
+            lecteur.src = p;
+            lecteur.play();
+            info.textContent = 'En cours : ' + p;
+            document.querySelectorAll('.piste').forEach(x => x.classList.remove('actif'));
+            d.classList.add('actif');
+         };
+         cont.appendChild(d);
+      });
+   </script>
+</body>
+</html>

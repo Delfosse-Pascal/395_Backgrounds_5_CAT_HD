@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Accueil - Univers Steampunk</title>
+   <link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+   <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png" onerror="this.remove()">
+   <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon" onerror="this.remove()">
+   <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+   <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" onerror="this.remove()"></script>
+   <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer onerror="this.remove()"></script>
+   <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+   <link rel="stylesheet" href="./css/site.css">
+   <style>
+      .accueil-hero {
+         text-align: center;
+         padding: 30px 20px 10px;
+         position: relative;
+         z-index: 1;
+      }
+      .pipe-deco {
+         display: flex;
+         justify-content: center;
+         gap: 20px;
+         margin: 20px 0;
+      }
+      .tuyau {
+         width: 60px;
+         height: 12px;
+         background: linear-gradient(180deg, #CD7F32, #5C3A21, #CD7F32);
+         border: 2px solid #5C3A21;
+         border-radius: 6px;
+         box-shadow: 0 2px 6px rgba(92,58,33,0.4);
+      }
+      .cadran {
+         display: inline-block;
+         width: 60px;
+         height: 60px;
+         border: 4px solid #CD7F32;
+         border-radius: 50%;
+         background: radial-gradient(circle, #FFF8DC, #B87333);
+         position: relative;
+         vertical-align: middle;
+         box-shadow: inset 0 0 10px rgba(92,58,33,0.6);
+      }
+      .cadran::before {
+         content: '';
+         position: absolute;
+         top: 50%;
+         left: 50%;
+         width: 2px;
+         height: 22px;
+         background: #5C3A21;
+         transform-origin: bottom;
+         transform: translate(-50%, -100%) rotate(0deg);
+         animation: aiguille 12s linear infinite;
+      }
+      @keyframes aiguille {
+         from { transform: translate(-50%, -100%) rotate(0deg); }
+         to   { transform: translate(-50%, -100%) rotate(360deg); }
+      }
+      .accueil-hero h1 { font-size: 64px; margin: 10px 0; }
+      .sous-titre {
+         font-size: 26px;
+         color: var(--cuir);
+         margin: 0 0 10px 0;
+      }
+      [data-theme="sombre"] .sous-titre { color: var(--bronze); }
+   </style>
+</head>
+<body>
+   <div class="menus-haut">
+      <nav class="social-menu">
+         <ul>
+            <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+            <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+            <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+            <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+         </ul>
+      </nav>
+      <header></header>
+   </div>
+
+   <div class="boutons-haut">
+      <button id="btn-theme" class="bouton" onclick="basculerTheme()">Mode sombre</button>
+   </div>
+
+   <div class="engrenage" style="top:10%;left:1%"><svg width="160" height="160" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="none" stroke="#B87333" stroke-width="6"/><g fill="#B87333"><rect x="46" y="2" width="8" height="16"/><rect x="46" y="82" width="8" height="16"/><rect x="2" y="46" width="16" height="8"/><rect x="82" y="46" width="16" height="8"/><rect x="14" y="14" width="14" height="8" transform="rotate(45 21 18)"/><rect x="72" y="14" width="14" height="8" transform="rotate(-45 79 18)"/><rect x="14" y="78" width="14" height="8" transform="rotate(-45 21 82)"/><rect x="72" y="78" width="14" height="8" transform="rotate(45 79 82)"/></g><circle cx="50" cy="50" r="10" fill="#5C3A21"/></svg></div>
+   <div class="engrenage inverse" style="top:30%;right:2%"><svg width="180" height="180" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#CD7F32" stroke-width="5"/><g fill="#CD7F32"><rect x="47" y="4" width="6" height="14"/><rect x="47" y="82" width="6" height="14"/><rect x="4" y="47" width="14" height="6"/><rect x="82" y="47" width="14" height="6"/></g></svg></div>
+   <div class="engrenage" style="bottom:5%;left:40%"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="none" stroke="#5C3A21" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="#5C3A21"/></svg></div>
+   <div class="vapeur" style="left:15%;animation-delay:0s"></div>
+   <div class="vapeur" style="left:40%;animation-delay:2s"></div>
+   <div class="vapeur" style="left:70%;animation-delay:4s"></div>
+   <div class="vapeur" style="left:90%;animation-delay:6s"></div>
+
+   <div class="accueil-hero">
+      <div class="pipe-deco">
+         <div class="tuyau"></div>
+         <span class="cadran"></span>
+         <div class="tuyau"></div>
+         <span class="cadran"></span>
+         <div class="tuyau"></div>
+      </div>
+      <h1 class="titre">Univers Steampunk</h1>
+      <p class="sous-titre">Bienvenue dans une collection visuelle et sonore</p>
+      <p class="contexte">Ce site local rassemble plus de 300 fonds d'images repartis en 5 collections et 7 pistes musicales. Naviguez entre les sections via les vignettes ci-dessous. Tout fonctionne hors-ligne. Le bouton musique rouge ouvre un lecteur popup qui continue en arriere-plan pendant que vous naviguez.</p>
+   </div>
+
+   <div class="grille-accueil">
+      <a href="100%20Watercolor%20Backgrounds/index.html" class="carte rect">
+         <img src="100%20Watercolor%20Backgrounds/01.jpg" alt="Aquarelles">
+         <h3>Aquarelles</h3>
+         <p>100 fonds aquarelle</p>
+      </a>
+      <a href="15%20Square%20Backgrounds/index.html" class="carte carre">
+         <img src="15%20Square%20Backgrounds/1.jpg" alt="Carres">
+         <h3>Fonds Carres</h3>
+         <p>15 textures carrees</p>
+      </a>
+      <a href="60%20Galaxy%20Backgrounds/index.html" class="carte ronde">
+         <img src="60%20Galaxy%20Backgrounds/Overlay%20%281%29.jpg" alt="Galaxies">
+         <h3>Galaxies</h3>
+         <p>60 cieux etoiles</p>
+      </a>
+      <a href="60%20Paint%20Splatter%20Backgrounds/index.html" class="carte rect">
+         <img src="60%20Paint%20Splatter%20Backgrounds/1.jpg" alt="Peinture">
+         <h3>Peinture</h3>
+         <p>60 taches expressives</p>
+      </a>
+      <a href="65%20Marble%20Backgrounds/index.html" class="carte carre">
+         <img src="65%20Marble%20Backgrounds/1.jpg" alt="Marbres">
+         <h3>Marbres</h3>
+         <p>65 textures elegantes</p>
+      </a>
+      <a href="Musique/index.html" class="carte ronde" style="background:linear-gradient(145deg,#7f1d1d,#3a1010)">
+         <div style="font-size:80px;line-height:1">♫</div>
+         <h3>Musique</h3>
+         <p>7 pistes MP3</p>
+      </a>
+   </div>
+
+   <button class="bouton-musique" onclick="ouvrirLecteur('')">♫ Musique</button>
+
+   <footer>Univers Steampunk - Site local entierement hors-ligne</footer>
+
+   <script src="./js/site.js"></script>
+</body>
+</html>

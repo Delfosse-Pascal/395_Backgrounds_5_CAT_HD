@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="utf-8">
+   <title>Lecteur Musique</title>
+   <link rel="icon" href="data:,">
+   <link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+   <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png" onerror="this.remove()">
+   <style>
+      body {
+         margin: 0;
+         padding: 14px;
+         background: linear-gradient(145deg, #5C3A21, #B87333);
+         color: #FFF8DC;
+         font-family: "Brush Script MT", cursive;
+         min-height: 100vh;
+         display: flex;
+         flex-direction: column;
+      }
+      h2 { margin: 0 0 12px 0; text-align: center; font-size: 28px; }
+      .piste {
+         padding: 8px 12px;
+         margin: 4px 0;
+         background: rgba(255, 248, 220, 0.1);
+         border-radius: 4px;
+         cursor: pointer;
+         font-size: 17px;
+         transition: all 0.2s;
+      }
+      .piste:hover, .piste.actif {
+         background: #CD7F32;
+         color: #3a2510;
+      }
+      audio { width: 100%; margin: 10px 0; }
+      .liste { flex: 1; overflow-y: auto; }
+      .info { text-align: center; font-size: 14px; opacity: 0.8; margin-top: 6px; font-family: Arial, sans-serif; }
+   </style>
+
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body>
+   <h2>Lecteur Musique</h2>
+   <audio id="lecteur" controls></audio>
+   <div class="info" id="info">Choisissez un titre</div>
+   <div class="liste" id="liste"></div>
+
+   <script>
+      const pistes = [
+         { titre: 'Piste 00', fichier: 'Musique/00.mp3' },
+         { titre: 'Piste 01', fichier: 'Musique/01.mp3' },
+         { titre: 'Piste 02', fichier: 'Musique/02.mp3' },
+         { titre: 'Piste 03', fichier: 'Musique/03.mp3' },
+         { titre: 'Piste 04', fichier: 'Musique/04.mp3' },
+         { titre: 'Piste 05', fichier: 'Musique/05.mp3' },
+         { titre: 'Piste 06', fichier: 'Musique/06.mp3' }
+      ];
+
+      const lecteur = document.getElementById('lecteur');
+      const liste = document.getElementById('liste');
+      const info = document.getElementById('info');
+      let actuel = 0;
+
+      function jouer(i) {
+         actuel = i;
+         lecteur.src = pistes[i].fichier;
+         lecteur.play();
+         info.textContent = 'En cours : ' + pistes[i].titre;
+         document.querySelectorAll('.piste').forEach((p, idx) => {
+            p.classList.toggle('actif', idx === i);
+         });
+      }
+
+      pistes.forEach((p, i) => {
+         const div = document.createElement('div');
+         div.className = 'piste';
+         div.textContent = '♫ ' + p.titre;
+         div.addEventListener('click', () => jouer(i));
+         liste.appendChild(div);
+      });
+
+      lecteur.addEventListener('ended', () => {
+         if (actuel + 1 < pistes.length) jouer(actuel + 1);
+      });
+   </script>
+</body>
+</html>
